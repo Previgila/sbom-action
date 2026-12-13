@@ -1,0 +1,47 @@
+name: Previgila SBOM
+description: Upload each release's SBOM to Previgila, which checks it for known vulnerabilities and CRA reporting deadlines.
+author: Previgila
+branding:
+  icon: shield
+  color: green
+inputs:
+  product:
+    description: Previgila product ID (shown with the snippet on the product page).
+    required: true
+  version:
+    description: Product version. Default - the release tag or pushed tag without a leading "v"; "development" for branch pushes.
+    required: false
+  mode:
+    description: "upload: send the SBOM your build wrote (preferred). generate: make one with Syft or cdxgen."
+    required: false
+    default: upload
+  sbom-path:
+    description: The SBOM file to upload (CycloneDX or SPDX JSON) in upload mode.
+    required: false
+  scan-path:
+    description: What to scan in generate mode (a directory, a built root file system, or an image).
+    required: false
+    default: .
+  generator:
+    description: "syft or cdxgen, in generate mode (pinned versions)."
+    required: false
+    default: syft
+  token:
+    description: A Previgila API token (vgl_...). Leave empty to use GitHub's OIDC token with a trusted repository (needs permissions id-token write).
+    required: false
+  fail-on:
+    description: "Fail the job when the result has: exploited (a known-exploited vulnerability), critical (or a critical one), none (never; default)."
+    required: false
+    default: none
+  api-url:
+    description: Previgila address, e.g. your partner's domain.
+    required: false
+    default: https://www.previgila.com
+outputs:
+  version-url:
+    description: Link to the version in Previgila.
+  known-exploited:
+    description: Number of known-exploited vulnerabilities found.
+runs:
+  using: node24
+  main: src/main.mjs

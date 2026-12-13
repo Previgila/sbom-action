@@ -1,0 +1,12 @@
+{
+  "name": "sbom-action",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Action: upload each release's SBOM to Previgila",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
+  }
+}
